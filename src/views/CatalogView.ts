@@ -22,7 +22,7 @@ export class CatalogView {
     activeCategory: CountryCategory | "all",
     handlers: CatalogViewHandlers
   ): HTMLElement {
-    const header = createElement("div", { className: "header" });
+    const header = createElement("div", { className: "catalog__header" });
     const title = createElement("h1", { className: "catalog__title", text: "Репродукции" });
 
     const tabs = createElement("div", { className: "catalog__tabs" });
