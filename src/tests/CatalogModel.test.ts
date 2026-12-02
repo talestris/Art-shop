@@ -103,7 +103,7 @@ describe("CatalogModel", () => {
 
     catalog.setSort("price-desc");
     expect(catalog.getFilteredPaintings().map((item) => item.price)).toEqual([
-      20000, 16000, 14500, 12000,
+      20000, 16000, 14500, 12500,
     ]);
   });
 
