@@ -1,0 +1,150 @@
+.catalog__header {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 1.5rem;
+  margin-bottom: 1.5rem;
+}
+
+.catalog__title {
+  font-size: 2.25rem;
+  font-weight: 500;
+}
+
+.catalog__tabs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1rem;
+}
+
+.catalog-tab {
+  cursor: pointer;
+  border: none;
+  border-radius: var(--radius-pill);
+  padding: 0.625rem 1.25rem;
+  background-color: var(--color-accent-light);
+  color: var(--color-text-primary);
+  font-size: 1.125rem;
+  transition:
+    background-color var(--transition-fast),
+    color var(--transition-fast);
+}
+
+.catalog-tab:hover {
+  background-color: var(--color-accent);
+  color: var(--color-hover);
+}
+
+.catalog-tab--active {
+  background-color: var(--color-accent-hover);
+  color: var(--color-hover);
+}
+
+.catalog__filters {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+  margin-bottom: 2rem;
+  padding: 1rem;
+  background-color: var(--color-bg-surface);
+  border: 1px solid var(--color-border);
+}
+
+.catalog-input,
+.catalog-select {
+  padding: 0.625rem 0.75rem;
+  border: 1px solid var(--color-border);
+  background-color: var(--color-bg-main);
+  font-family: inherit;
+  font-size: 1rem;
+  color: var(--color-text-primary);
+}
+
+.catalog-input:focus,
+.catalog-select:focus {
+  outline: 1px solid var(--color-accent);
+}
+
+.catalog-input--search {
+  flex: 1 1 14rem;
+}
+
+.catalog-input--price {
+  width: 8.5rem;
+}
+
+.catalog-reset-btn {
+  padding: 0.625rem 1.25rem;
+  border: 1px solid var(--color-border);
+  background-color: transparent;
+  color: var(--color-text-muted);
+  font-size: 1rem;
+  cursor: pointer;
+  transition:
+    color var(--transition-fast),
+    border-color var(--transition-fast);
+}
+
+.catalog-reset-btn:hover {
+  color: var(--color-text-primary);
+  border-color: var(--color-text-primary);
+}
+
+.catalog__grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(19rem, 1fr));
+  gap: 1.875rem;
+}
+
+.catalog__empty {
+  grid-column: 1 / -1;
+  padding: 3rem;
+  text-align: center;
+  color: var(--color-text-muted);
+  background-color: var(--color-bg-surface);
+  border: 1px solid var(--color-border);
+}
+
+.product-card {
+  display: flex;
+  flex-direction: column;
+  padding: 1.25rem 1.25rem 1.875rem;
+  background-color: var(--color-bg-surface);
+}
+
+.product-card__img {
+  width: 100%;
+  aspect-ratio: 3 / 4;
+  object-fit: cover;
+  margin-bottom: 1.25rem;
+}
+
+.product-card__artist {
+  font-size: 1rem;
+  color: var(--color-text-muted);
+  margin-bottom: 0.5rem;
+}
+
+.product-card__title {
+  font-size: 1.5rem;
+  font-weight: 500;
+  margin-bottom: 0.5rem;
+}
+
+.product-card__meta {
+  font-size: 1rem;
+  margin-bottom: 1.875rem;
+}
+
+.product-card__price {
+  margin-top: auto;
+  margin-bottom: 1.25rem;
+  font-size: 1.25rem;
+  font-weight: 500;
+  color: var(--color-accent);
+}
+
+.product-card__btn {
+  width: 100%;
+}
