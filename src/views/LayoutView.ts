@@ -61,7 +61,7 @@ export class LayoutView {
     const repoLink = createElement("a", {
       text: "Репозиторий проекта",
       attrs: {
-        href: "https://github.com/AnnaVernadskaya/team-project-art-shop",
+        href: "https://github.com/talestris/Art-shop",
         target: "_blank",
         rel: "noreferrer",
       },

@@ -4,12 +4,17 @@ import { LayoutView } from "../views/LayoutView";
 import { AboutView } from "../views/AboutView";
 import { CartModel } from "../models/CartModel";
 import { CartController } from "./CartController";
+import { paintings } from "../data/paintings";
+import { CatalogModel } from "../models/CatalogModel";
+import { CatalogController } from "./CatalogController";
 
 export class AppController {
   private layout: LayoutView;
   private aboutView: AboutView;
   private cartModel: CartModel;
   private cartController: CartController;
+  private catalogModel: CatalogModel;
+  private catalogController: CatalogController;
 
   constructor() {
     this.layout = new LayoutView();
@@ -19,6 +24,10 @@ export class AppController {
       this.cartModel,
       (count) => this.layout.updateCartBadge(count),
       () => this.navigate("catalog")
+    );
+    this.catalogModel = new CatalogModel(paintings);
+    this.catalogController = new CatalogController(this.catalogModel, this.cartModel, (count) =>
+      this.layout.updateCartBadge(count)
     );
   }
 
@@ -43,7 +52,7 @@ export class AppController {
         this.aboutView.render(container, () => this.navigate("catalog"));
         break;
       case "catalog":
-        container.append(this.createPlaceholder("Репродукции", "Каталог в разработке"));
+        this.catalogController.render(container);
         break;
       case "cart":
         this.cartController.render(container);
